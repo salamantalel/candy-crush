@@ -1,0 +1,12 @@
+ QPushButton {
+    border: 2px solid white;
+    border-radius: 10px;
+}
+QPushButton:hover {
+    border: 2px solid black;
+}
+QLabel {
+    font-size: 18px;
+    font-weight: bold;
+    color: darkblue;
+}

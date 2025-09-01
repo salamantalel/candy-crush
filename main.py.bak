@@ -1,0 +1,50 @@
+import sys, random
+from PyQt5.QtWidgets import QApplication, QWidget, QPushButton, QGridLayout, QLabel, QVBoxLayout
+from PyQt5.QtCore import QSize
+
+# grid size (8x8)
+GRID_SIZE = 8
+# available candy colors
+CANDY_COLORS = ["red", "blue", "green", "yellow", "purple"]
+
+class CandyCrush(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Candy Crush Clone")
+        
+        # main layout
+        self.grid_layout = QGridLayout()
+        main_layout = QVBoxLayout()
+        
+        # score label
+        self.score = 0
+        self.score_label = QLabel(f"Score: {self.score}")
+        main_layout.addWidget(self.score_label)
+        main_layout.addLayout(self.grid_layout)
+        self.setLayout(main_layout)
+
+        # store button references
+        self.buttons = [[None for _ in range(GRID_SIZE)] for _ in range(GRID_SIZE)]
+
+        # fill grid with candies
+        self.init_grid()
+
+    def init_grid(self):
+        for row in range(GRID_SIZE):
+            for col in range(GRID_SIZE):
+                btn = QPushButton()
+                btn.setFixedSize(QSize(50, 50))  # size of each candy
+                color = random.choice(CANDY_COLORS)
+                btn.setProperty("candyColor", color)  # save color info
+                btn.setStyleSheet(f"background-color: {color}; border-radius: 10px;")
+                self.grid_layout.addWidget(btn, row, col)
+                self.buttons[row][col] = btn
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    # load styles
+    with open("styles.qss", "r") as f:
+        app.setStyleSheet(f.read())
+    window = CandyCrush()
+    window.show()
+    sys.exit(app.exec_())
